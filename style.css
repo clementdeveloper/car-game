@@ -1,0 +1,55 @@
+@font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(overpass-latin-400-normal.woff2)}
+@font-face{font-family:Overpass;font-weight:700;font-display:swap;src:url(overpass-latin-700-normal.woff2)}
+@font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(overpass-latin-800-normal.woff2)}
+:root{--green:#006042;--blue:#0b4a94;--white:#f6f7f2;--road:#2b2c2e;--line:#f2c200}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.55 Overpass,sans-serif;color:var(--white);background:var(--road)}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--line);outline-offset:4px}
+.view{position:relative;min-height:100svh;display:flex;padding:clamp(1.25rem,5vw,5rem);background:var(--road) center/cover;overflow:hidden}
+.view>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sign{position:relative;width:min(27rem,100%);background:var(--green);border-radius:1rem;padding:1.6rem 1.75rem 1.4rem;box-shadow:inset 0 0 0 5px var(--green),inset 0 0 0 9px var(--white),5px 7px 0 #1b1d1d}
+.sign h2{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.1;font-weight:800;text-wrap:balance;margin-bottom:.5rem}
+.mile{display:block;font-weight:700;margin-bottom:.35rem}
+.view>div{position:relative}
+.top{align-items:flex-start}.low{align-items:flex-end}.right{justify-content:flex-end}
+.hero{align-items:flex-start;padding-top:clamp(2rem,12vh,8rem)}
+.hero>img{object-position:62% 50%}
+.name{width:fit-content;max-width:100%;padding:clamp(1.2rem,2.6vw,2.2rem) clamp(1.5rem,3.2vw,2.8rem);border-radius:1.3rem}
+.name h1{font-size:clamp(3.2rem,9vw,7.5rem);line-height:.95;font-weight:800;letter-spacing:-.01em;white-space:nowrap;padding-top:.08em}
+.under{margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:.9rem}
+.plate{display:inline-flex;align-items:center;min-height:3.25rem;padding:.35rem 1.4rem .2rem;border-radius:.7rem;font-weight:700;background:var(--white);color:#17191a;box-shadow:inset 0 0 0 3px var(--white),inset 0 0 0 5px #17191a}
+a.plate{background:var(--blue);color:var(--white);text-decoration:none;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 5px var(--white)}
+a.plate:hover{background:#0f5fbd;box-shadow:inset 0 0 0 3px #0f5fbd,inset 0 0 0 5px var(--white)}
+.asphalt{padding:clamp(3.5rem,9vw,7rem) clamp(1.25rem,5vw,5rem);position:relative}
+.asphalt h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1.05;font-weight:800;max-width:16ch}
+.asphalt>p{max-width:36rem;margin-top:1rem}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.three img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:.6rem}
+.three figcaption{font-weight:700;margin-top:.7rem}
+.lines{height:26px;border:solid var(--line);border-width:7px 0}
+.end{display:grid;grid-template-columns:1fr auto;gap:2.5rem;align-items:end}
+.end p{max-width:34rem;margin-top:1rem}
+footer{padding:2rem clamp(1.25rem,5vw,5rem) 2.5rem;display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:center;padding-right:13rem}
+footer span{margin-right:auto}
+.miles{position:fixed;right:1.25rem;bottom:1.25rem;z-index:5;display:flex;align-items:center;gap:.6rem;background:#111213;padding:.5rem .8rem .4rem;border-radius:.6rem;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 0 0 3px #3c3e40}
+.miles b{display:flex;gap:3px}
+.miles i{font-style:normal;background:#f6f7f2;color:#111213;width:1.25rem;text-align:center;border-radius:3px;line-height:1.6rem;padding-top:.12rem}
+.miles i:last-child{background:#c8261b;color:#fff}
+.paper{max-width:44rem;margin:0 auto;padding:clamp(2rem,6vw,4.5rem) 1.25rem 4rem}
+.paper h1{font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.05;margin:2rem 0 .5rem}
+.paper h2{font-size:1.5rem;line-height:1.2;margin:2.4rem 0 .6rem}
+.paper li,.paper p{margin-bottom:.7rem}
+.paper ul{padding-left:1.2rem}
+@media(max-width:760px){
+.view{min-height:86svh}
+.hero{min-height:100svh}
+.three{grid-template-columns:1fr}
+.end{grid-template-columns:1fr}
+.end .plate{justify-self:start}
+.hero>img{object-position:47% 50%}
+footer{padding-right:1.25rem}
+.miles{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

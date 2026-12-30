@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Game - VR road trip for Meta Quest</title>
+<meta name="description" content="Build a rusty car from parts, pile your friends in and drive an endless road. A VR co-op game for up to 4 players, coming to Meta Quest.">
+<meta name="theme-color" content="#006042">
+<meta property="og:title" content="Car Game">
+<meta property="og:description" content="Build a rusty car, pile your friends in and drive an endless road. Coming to Meta Quest.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clementdeveloper.github.io/car-game/">
+<meta property="og:image" content="https://clementdeveloper.github.io/car-game/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preload" as="image" href="day.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="view hero" data-m="0">
+<img src="day.webp" alt="A red car on a country road with a blue ape in a cowboy hat waving from the roof">
+<div>
+<div class="sign name"><h1>Car Game</h1></div>
+<div class="under"><span class="plate">Coming to Meta Quest</span><a class="plate" href="https://discord.gg/XMR5CZt9xj">Join the Discord</a></div>
+</div>
+</section>
+
+<section class="view low" data-m="0">
+<img src="garage.webp" loading="lazy" alt="A garage with a stripped rusty car and its doors, seats and bumpers lying on the floor">
+<div class="sign"><span class="mile">Mile 0</span><h2>Your car is in pieces</h2><p>Engine, wheels, doors, seats: they're all on the garage floor. Put them on with your own hands, then find out if it starts.</p></div>
+</section>
+
+<section class="asphalt">
+<h2>Weld anything to it</h2>
+<p>Hold it against the car, press the button, done. The game won't ask if it's a good idea.</p>
+<div class="three">
+<figure><img src="legs.webp" loading="lazy" alt="A car walking on long spider legs"><figcaption>Swap the wheels for legs</figcaption></figure>
+<figure><img src="saws.webp" loading="lazy" alt="A car covered in saw blades with a wrecking ball"><figcaption>Saw blades and a wrecking ball</figcaption></figure>
+<figure><img src="cannon.webp" loading="lazy" alt="A big cannon on the road with a cow inside"><figcaption>A cannon that fits a cow</figcaption></figure>
+</div>
+</section>
+
+<section class="view top" data-m="12">
+<img src="rockets.webp" loading="lazy" alt="A car with rockets on the back at sunset, one player hanging on to it">
+<div class="sign"><span class="mile">Mile 12</span><h2>Bring three friends</h2><p>One drives. One shoots. One won't stop honking. One is hanging off the back because you left without them.</p></div>
+</section>
+
+<section class="view right low" data-m="31">
+<img src="tornado.webp" loading="lazy" alt="A car driving in the rain towards a huge tornado">
+<div class="sign"><span class="mile">Mile 31</span><h2>The road never ends</h2><p>Wheat fields, desert, snow, beaches, broken bridges. And weather that would like to have your car.</p></div>
+</section>
+
+<section class="view right low" data-m="47">
+<img src="hitchhiker.webp" loading="lazy" alt="A tall thin figure holding out its thumb beside a dark road">
+<div class="sign"><span class="mile">Mile 47, after dark</span><h2>Don't pick him up</h2><p>Daytime is for looting and driving. At night, things come out that want in.</p></div>
+</section>
+
+<section class="view">
+<img src="eye.webp" loading="lazy" alt="A water tower at night that is a giant staring eye">
+</section>
+
+<div class="lines" data-m="60"></div>
+<section class="asphalt end">
+<div><h2>Get told when it's out</h2><p>We post news, pictures and the release date on Discord. Found a bug or have an idea for something to weld on? Tell us there.</p></div>
+<a class="plate" href="https://discord.gg/XMR5CZt9xj">Join the Discord</a>
+</section>
+</main>
+<footer><span>Car Game, made by Intrusion</span><a href="privacy.html">Privacy policy</a><a href="mailto:intrusionstudio@gmail.com">intrusionstudio@gmail.com</a></footer>
+<div class="miles" aria-hidden="true"><b><i>0</i><i>0</i>.<i>0</i></b>miles</div>
+<script>
+const digits=document.querySelectorAll('.miles i'),stops=[...document.querySelectorAll('[data-m]')];
+const drive=()=>{
+const p=stops.map(s=>[Math.min(s.offsetTop,document.documentElement.scrollHeight-innerHeight),+s.dataset.m]);
+let m=p[p.length-1][1];
+for(let i=1;i<p.length;i++)if(scrollY<p[i][0]){const [a,x]=p[i-1],[b,y]=p[i];m=x+(y-x)*(scrollY-a)/(b-a);break}
+String(Math.round(m*10)).padStart(3,'0').split('').forEach((c,i)=>digits[i].textContent=c)};
+addEventListener('scroll',drive,{passive:true});addEventListener('resize',drive);drive();
+</script>
+</body>
+</html>
